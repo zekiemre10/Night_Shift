@@ -5,8 +5,19 @@
   "description": "Night Shift - Phaser istemcisi (oyunun kendisi)",
   "type": "module",
   "main": "src/main.ts",
-  "scripts": {},
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "@night-shift/shared": "workspace:*"
+    "@night-shift/shared": "workspace:*",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1"
   }
 }
