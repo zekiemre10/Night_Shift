@@ -11,6 +11,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @night-shift/game dev",
+    "dev:api": "pnpm --filter @night-shift/api dev",
     "build": "pnpm -r --if-present build",
     "preview": "pnpm --filter @night-shift/game preview",
     "test": "pnpm -r --if-present test",
@@ -19,6 +20,9 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "db:up": "docker compose -f apps/api/docker-compose.yml --env-file apps/api/.env up -d",
+    "db:down": "docker compose -f apps/api/docker-compose.yml --env-file apps/api/.env down",
+    "db:logs": "docker compose -f apps/api/docker-compose.yml --env-file apps/api/.env logs -f",
     "clean": "pnpm -r --if-present clean",
     "prepare": "husky"
   },

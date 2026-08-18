@@ -60,24 +60,42 @@ komutunun PATH'te olması gerekir.
 
 Kökten çalıştırılır:
 
-| Komut               | Ne yapar                                                  |
-| ------------------- | --------------------------------------------------------- |
-| `pnpm install`      | Tüm workspace bağımlılıklarını ve Git kancalarını kurar   |
-| `pnpm dev`          | Oyunu geliştirme modunda başlatır → http://localhost:5173 |
-| `pnpm build`        | Tüm paketleri derler (tip denetimi dâhil)                 |
-| `pnpm preview`      | Derlenmiş oyunu yerelde sunar → http://localhost:4173     |
-| `pnpm test`         | Tüm testleri çalıştırır (script'i olanlar)                |
-| `pnpm typecheck`    | Tip denetimi                                              |
-| `pnpm lint`         | ESLint — tüm depo                                         |
-| `pnpm lint:fix`     | ESLint, düzeltebildiklerini düzeltir                      |
-| `pnpm format`       | Prettier ile biçimlendirir                                |
-| `pnpm format:check` | Biçim bozuksa hata verir (CI için)                        |
+| Komut                                | Ne yapar                                                  |
+| ------------------------------------ | --------------------------------------------------------- |
+| `pnpm install`                       | Tüm workspace bağımlılıklarını ve Git kancalarını kurar   |
+| `pnpm dev`                           | Oyunu geliştirme modunda başlatır → http://localhost:5173 |
+| `pnpm build`                         | Tüm paketleri derler (tip denetimi dâhil)                 |
+| `pnpm preview`                       | Derlenmiş oyunu yerelde sunar → http://localhost:4173     |
+| `pnpm test`                          | Tüm testleri çalıştırır (script'i olanlar)                |
+| `pnpm typecheck`                     | Tip denetimi                                              |
+| `pnpm lint`                          | ESLint — tüm depo                                         |
+| `pnpm lint:fix`                      | ESLint, düzeltebildiklerini düzeltir                      |
+| `pnpm format`                        | Prettier ile biçimlendirir                                |
+| `pnpm format:check`                  | Biçim bozuksa hata verir (CI için)                        |
+| `pnpm dev:api`                       | Backend'i izleme modunda başlatır → http://localhost:3000 |
+| `pnpm db:up` / `db:down` / `db:logs` | Yerel PostgreSQL konteyneri                               |
 
 Tek pakete komut göndermek için:
 
 ```bash
 pnpm --filter @night-shift/game <komut>
 ```
+
+## Backend (API)
+
+Oyun tek başına çalışır; backend sadece skor/koşu kayıtları gerektiğinde lazım.
+
+```bash
+cp apps/api/.env.example apps/api/.env   # bir kez; DATABASE_PASSWORD'ü doldur
+pnpm db:up                                # PostgreSQL (Docker)
+pnpm --filter @night-shift/api migration:run
+pnpm dev:api                              # http://localhost:3000/health
+```
+
+`/health` veritabanına da bakar: bağlantı varsa **200**, yoksa **503** döner.
+
+**Gizli değerler yalnızca `apps/api/.env` içinde durur** — koda, `.env.example`
+dosyasına veya commit mesajına yazılmaz. Ayrıntı: [apps/api/README.md](apps/api/README.md).
 
 ## Dizin yapısı
 
@@ -97,7 +115,13 @@ Night_Shift/
 │  │     ├─ ui/        # HUD ve arayüz bileşenleri
 │  │     ├─ config/    # sabitler, Phaser konfigürasyonu, denge değerleri
 │  │     └─ assets/    # görsel/işitsel varlıklar
-│  └─ api/             # @night-shift/api — backend, yer tutucu (EPIC GAME-90)
+│  └─ api/             # @night-shift/api — NestJS + PostgreSQL backend
+│     ├─ docker-compose.yml
+│     ├─ .env.example
+│     └─ src/
+│        ├─ config/    # ortam değişkeni doğrulama
+│        ├─ health/    # GET /health
+│        └─ database/  # DataSource + göçler
 └─ packages/
    └─ shared/          # @night-shift/shared — ortak tipler ve sabitler
 ```
@@ -168,3 +192,4 @@ Dal adları, commit biçimi, PR akışı, inceleme halkası ve Definition of Don
 - **GAME-7** — ESLint + Prettier + typecheck + Git kancaları ✅
 - **GAME-8** — dal/commit/PR kuralları, CONTRIBUTING, PR şablonu ✅
 - **GAME-9** — merkezî yapılandırma katmanı (`src/config`) ✅
+- **GAME-91** — NestJS iskeleti, `/health`, Docker Compose + PostgreSQL, göç altyapısı ✅

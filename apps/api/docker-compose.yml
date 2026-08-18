@@ -1,0 +1,36 @@
+# Yerel gelistirme icin PostgreSQL.
+#
+# Calistirma (depo kokunden):
+#   pnpm db:up      -> ayaga kaldirir
+#   pnpm db:down    -> durdurur
+#   pnpm db:logs    -> loglari izler
+#
+# Kimlik bilgileri apps/api/.env dosyasindan okunur; o dosya commit edilmez.
+# .env yoksa asagidaki varsayilanlar kullanilir (sadece yerel gelistirme icin).
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: night-shift-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-night_shift}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-night_shift_dev}
+      POSTGRES_DB: ${DATABASE_NAME:-night_shift}
+    ports:
+      - '${DATABASE_PORT:-5432}:5432'
+    volumes:
+      - night-shift-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # API'nin "hazir degil" bir veritabanina baglanmaya calismasini onler.
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${DATABASE_USER:-night_shift} -d ${DATABASE_NAME:-night_shift}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  night-shift-pgdata:
