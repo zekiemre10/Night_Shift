@@ -1,0 +1,21 @@
+# Satir sonu her zaman LF — hem depoda hem calisma kopyasinda.
+#
+# Windows'ta core.autocrlf varsayilan olarak true; bu ayar olmadan klonlayan
+# arkadas CRLF aliyor ve Prettier (endOfLine: "lf") tum dosyalari bozuk sayiyor.
+# Bu satir o ayari devre disi birakiyor, kimsenin makinesinde ayar degistirmesi gerekmiyor.
+* text=auto eol=lf
+
+# Ikili dosyalara dokunma
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
