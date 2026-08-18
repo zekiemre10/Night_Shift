@@ -1,2 +1,3 @@
 # Conventional Commits denetimi: "type(scope): konu"
-pnpm exec commitlint --edit "$1"
+# Ikili dogrudan cagriliyor; sebebi icin pre-commit kancasina bak.
+commitlint --edit "$1"
