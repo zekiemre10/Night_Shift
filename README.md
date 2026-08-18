@@ -105,6 +105,20 @@ Night_Shift/
 Her klasörde ne işe yaradığını anlatan bir `README.md` var. "Bu dosyayı nereye
 koyayım" diye düşünüyorsan önce o README'ye bak.
 
+### Yapılandırma
+
+Oyuncu hızı, hasar, bekleme süresi gibi **tüm ayarlanabilir değerler**
+[`apps/game/src/config`](apps/game/src/config/README.md) altında. Oyun mantığında
+çıplak sayı yazılmaz — `250` yerine `PLAYER.speed`.
+
+```ts
+import { PLAYER, COMBAT, ENEMY, ROOM } from '@/config';
+```
+
+Geliştirme modunda değerler tarayıcı konsolundan okunabilir ve canlı
+değiştirilebilir (`NS_CONFIG`); üretim derlemesinde bu blok bundle'a girmez.
+Ayrıntı için [config/README.md](apps/game/src/config/README.md).
+
 ### Paket sınırları
 
 - Oyun ve backend'in ortak kullandığı her tip/sabit `packages/shared` içine yazılır,
@@ -153,3 +167,4 @@ Dal adları, commit biçimi, PR akışı, inceleme halkası ve Definition of Don
   Bu sahne (`DevScene`) geçicidir; gerçek sahne mimarisi GAME-11'de gelecek.
 - **GAME-7** — ESLint + Prettier + typecheck + Git kancaları ✅
 - **GAME-8** — dal/commit/PR kuralları, CONTRIBUTING, PR şablonu ✅
+- **GAME-9** — merkezî yapılandırma katmanı (`src/config`) ✅
