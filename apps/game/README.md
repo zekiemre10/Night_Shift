@@ -17,15 +17,15 @@ pnpm typecheck # sadece tip denetimi
 
 ## Dizin yapısı
 
-| Klasör | Ne işe yarar |
-| ------ | ------------ |
-| `src/scenes` | Phaser sahneleri (Boot, Preload, Menu, Game, GameOver...) |
-| `src/entities` | Oyun nesneleri (oyuncu, düşman, mermi, eşya) |
-| `src/systems` | Oyun mantığı (skor, hasar, dalga, input, kayıt) — test edilebilir |
-| `src/ui` | HUD ve arayüz bileşenleri |
-| `src/config` | Sabitler, Phaser konfigürasyonu, denge değerleri |
-| `src/assets` | Görsel/işitsel varlıklar (kodun import ettiği) |
-| `public/` | Olduğu gibi kopyalanan dosyalar (favicon vb.) |
+| Klasör         | Ne işe yarar                                                      |
+| -------------- | ----------------------------------------------------------------- |
+| `src/scenes`   | Phaser sahneleri (Boot, Preload, Menu, Game, GameOver...)         |
+| `src/entities` | Oyun nesneleri (oyuncu, düşman, mermi, eşya)                      |
+| `src/systems`  | Oyun mantığı (skor, hasar, dalga, input, kayıt) — test edilebilir |
+| `src/ui`       | HUD ve arayüz bileşenleri                                         |
+| `src/config`   | Sabitler, Phaser konfigürasyonu, denge değerleri                  |
+| `src/assets`   | Görsel/işitsel varlıklar (kodun import ettiği)                    |
+| `public/`      | Olduğu gibi kopyalanan dosyalar (favicon vb.)                     |
 
 Her klasörün kendi `README.md`'sinde "buraya ne girer / ne girmez" yazıyor.
 
