@@ -22,8 +22,19 @@ pnpm'i ayrıca kurmana gerek yok, Node ile gelen Corepack hallediyor:
 corepack enable  # pnpm komutunu PATH'e ekler (Windows'ta yönetici gerekebilir)
 ```
 
-`corepack enable` izin hatası verirse komutları ön ek ile çalıştır:
-`corepack pnpm install`, `corepack pnpm dev` ...
+Windows'ta `corepack enable` "EPERM / operation not permitted" verirse (Node
+`C:\Program Files` altındaysa olur), shim'leri kullanıcı dizinine kur ve o
+dizini PATH'e ekle:
+
+```bash
+mkdir -p "$HOME/.corepack-bin"
+corepack enable --install-directory "$HOME/.corepack-bin"
+# sonra bu dizini kalıcı olarak PATH'e ekle
+```
+
+`corepack pnpm install` şeklinde ön ekle kullanmak da işe yarar **ama** kökteki
+`build` / `test` gibi script'ler içeride `pnpm -r` çağırdığı için `pnpm`
+komutunun PATH'te olması gerekir.
 
 ## Kurulum
 
