@@ -1,19 +1,15 @@
 import Phaser from 'phaser';
 import { DevScene } from '@/scenes/DevScene';
+import { BACKGROUND_COLOR, GAME_HEIGHT, GAME_PARENT_ID, GAME_WIDTH } from './viewport';
 
 /**
- * Sabit ic cozunurluk. Oyun mantigi HER ZAMAN bu koordinat sisteminde calisir;
- * farkli ekran boyutlarina uyum Scale.FIT ile sadece gorsel olarak yapilir.
- * Boylece "buyuk ekranda daha genis goruyorum" tarzi denge sorunlari olusmaz.
+ * Phaser'in motor yapilandirmasi. Oynanis/denge sabitleri burada DEGIL,
+ * player.ts / combat.ts / enemy.ts / room.ts icinde durur ve "@/config"
+ * uzerinden okunur.
+ *
+ * Bu dosya bilerek config/index.ts'e dahil edilmedi: sahne import ettigi icin
+ * barrel'a konursa dairesel import olusuyor.
  */
-export const GAME_WIDTH = 960;
-export const GAME_HEIGHT = 540;
-
-/** Tuvalin basildigi DOM elemani (index.html). */
-export const GAME_PARENT_ID = 'game-root';
-
-export const BACKGROUND_COLOR = '#0b0d13';
-
 export const gameConfig: Phaser.Types.Core.GameConfig = {
   /**
    * AUTO degil WEBGL: hangi renderer'da oldugumuzu bilmek performans olcumu
