@@ -1,0 +1,3 @@
+# Sadece staged dosyalara bakar; tum depoyu taramak commit'i yavaslatir ve
+# insanlar --no-verify kullanmaya baslar.
+pnpm exec lint-staged

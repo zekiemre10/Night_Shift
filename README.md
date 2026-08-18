@@ -5,10 +5,10 @@ oyun istemcisi, ileride gelecek backend ve ikisinin paylaştığı tipler tek de
 
 ## Gereksinimler
 
-| Araç | Sürüm | Not |
-| ---- | ----- | --- |
+| Araç    | Sürüm       | Not                                                    |
+| ------- | ----------- | ------------------------------------------------------ |
 | Node.js | **24.18.0** | `.nvmrc` ile sabit, `engines` ile zorunlu (`>=24 <25`) |
-| pnpm | **11.22.0** | `packageManager` alanı ile sabit, Corepack indirir |
+| pnpm    | **11.22.0** | `packageManager` alanı ile sabit, Corepack indirir     |
 
 Node sürümünü nvm kullanıyorsan:
 
@@ -74,15 +74,18 @@ Her klasörde ne işe yaradığını anlatan bir `README.md` var. Yeni dosyayı
 
 Kökten çalıştırılır:
 
-| Komut | Ne yapar |
-| ----- | -------- |
-| `pnpm install` | Tüm workspace bağımlılıklarını kurar |
-| `pnpm dev` | Oyunu geliştirme modunda başlatır → http://localhost:5173 |
-| `pnpm build` | Tüm paketleri derler (script'i olanlar) |
-| `pnpm preview` | Derlenmiş oyunu yerelde sunar → http://localhost:4173 |
-| `pnpm test` | Tüm testleri çalıştırır (script'i olanlar) |
-| `pnpm typecheck` | Tip denetimi |
-| `pnpm lint` | Lint |
+| Komut               | Ne yapar                                                  |
+| ------------------- | --------------------------------------------------------- |
+| `pnpm install`      | Tüm workspace bağımlılıklarını kurar                      |
+| `pnpm dev`          | Oyunu geliştirme modunda başlatır → http://localhost:5173 |
+| `pnpm build`        | Tüm paketleri derler (script'i olanlar)                   |
+| `pnpm preview`      | Derlenmiş oyunu yerelde sunar → http://localhost:4173     |
+| `pnpm test`         | Tüm testleri çalıştırır (script'i olanlar)                |
+| `pnpm typecheck`    | Tip denetimi (tüm paketler)                               |
+| `pnpm lint`         | ESLint — tüm depo                                         |
+| `pnpm lint:fix`     | ESLint, düzeltebildiklerini düzeltir                      |
+| `pnpm format`       | Prettier ile biçimlendirir                                |
+| `pnpm format:check` | Biçim bozuksa hata verir (CI için)                        |
 
 Tek pakete komut göndermek için:
 
@@ -90,8 +93,51 @@ Tek pakete komut göndermek için:
 pnpm --filter @night-shift/game <komut>
 ```
 
-`build` / `test` / `lint` şu an `--if-present` ile çalışır; ilgili script'ler
+`build` / `test` şu an `--if-present` ile çalışır; ilgili script'ler
 paketlere eklendikçe kendiliğinden devreye girer.
+
+## Kod kalitesi ve commit kancaları
+
+Biçim tartışmasını araca yaptırıyoruz. Kurulum için ekstra bir adım yok:
+**`pnpm install` çalıştırdığında Git kancaları da kurulur** (`prepare` script'i Husky'yi çalıştırır).
+
+### Ne zaman ne oluyor
+
+| An                   | Ne çalışır                                | Ne olur                                                                                                                      |
+| -------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `git commit`         | `lint-staged` → ESLint `--fix` + Prettier | Sadece **staged** dosyalara bakar, düzeltilebilenleri düzeltip commit'e ekler; düzeltilemeyen lint hatası varsa commit durur |
+| `git commit` (mesaj) | `commitlint`                              | Conventional Commits'e uymayan mesajı reddeder                                                                               |
+
+Kancada test çalıştırılmıyor — commit'i yavaşlatır. Testler CI'da (**GAME-85**).
+
+### Commit mesajı biçimi
+
+```
+type(scope): konu
+```
+
+- **type**: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `style`, `perf`, `build`, `ci`, `revert`
+- **scope**: ticket numarası — `GAME-7` (büyük harf serbest)
+- **konu**: Türkçe yazılabilir, büyük/küçük harf zorlaması yok
+
+```bash
+git commit -m "feat(GAME-11): sahne yoneticisi eklendi"   # ✅
+git commit -m "sahne ekledim"                              # ❌ reddedilir
+```
+
+### Lint kuralları
+
+- `@typescript-eslint/no-explicit-any` → **uyarı**. Baştan sert kural ilerlemeyi durdurur;
+  sıkılaştırma ayrı bir karar olacak.
+- `@typescript-eslint/no-unused-vars` ve `prefer-const` → **hata**. Oyun döngüsünde ölü
+  değişken ve yanlış `let` gerçek hata sebebi. Bilerek kullanılmayan parametre için `_` öneki: `_time`.
+- `no-console` → uyarı (`console.warn` / `console.error` serbest).
+- Biçim kuralları tamamen Prettier'da; `eslint-config-prettier` çakışanları kapatıyor.
+
+### Kancayı atlamak
+
+`git commit --no-verify` çalışır ama **son çare**. Kanca sürekli engelliyorsa kuralı
+tartışıp değiştirmek doğru yol; herkesin `--no-verify` alışkanlığı edinmesi kancayı anlamsızlaştırır.
 
 ## Dal stratejisi
 
@@ -115,3 +161,4 @@ Sürüm zamanı `develop` → `main`.
 - **GAME-6** — Vite + TypeScript + Phaser 3 iskeleti, ilk çalışan sahne ✅
   `pnpm dev` ile tarayıcıda dönen bir kare ve FPS göstergesi çıkıyor.
   Bu sahne (`DevScene`) geçicidir; gerçek sahne mimarisi GAME-11'de gelecek.
+- **GAME-7** — ESLint + Prettier + typecheck + Git kancaları ✅

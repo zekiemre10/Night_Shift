@@ -38,9 +38,7 @@ export class DevScene extends Phaser.Scene {
     });
 
     // Sahne olcegin degistigini kanitlamak icin kenarlik.
-    this.add
-      .rectangle(width / 2, height / 2, width - 4, height - 4)
-      .setStrokeStyle(2, 0x2a2f3a);
+    this.add.rectangle(width / 2, height / 2, width - 4, height - 4).setStrokeStyle(2, 0x2a2f3a);
   }
 
   override update(_time: number, delta: number): void {
