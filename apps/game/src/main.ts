@@ -1,8 +1,10 @@
-/**
- * Oyunun giriş noktası (yer tutucu).
- *
- * Phaser + Vite kurulumu bu paketin kapsamında değil; GAME-6 ile gelecek.
- * O ticket bu dosyayı gerçek Phaser.Game başlatmasıyla değiştirecek.
- */
+import Phaser from 'phaser';
+import { gameConfig } from '@/config/game.config';
 
-export {};
+/**
+ * Oyunun giris noktasi. Burada sadece Phaser baslatilir;
+ * her turlu ayar @/config/game.config.ts icinde durur.
+ */
+const game = new Phaser.Game(gameConfig);
+
+export default game;

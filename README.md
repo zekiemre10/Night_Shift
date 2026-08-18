@@ -49,8 +49,13 @@ pnpm install
 ```
 Night_Shift/
 ├─ apps/
-│  ├─ game/            # @night-shift/game  — Phaser istemcisi (oyunun kendisi)
+│  ├─ game/            # @night-shift/game — Phaser 3 + Vite + TS istemcisi
+│  │  ├─ index.html
+│  │  ├─ vite.config.ts
+│  │  ├─ tsconfig.json
+│  │  ├─ public/       # olduğu gibi kopyalanan dosyalar (favicon)
 │  │  └─ src/
+│  │     ├─ main.ts    # giriş noktası
 │  │     ├─ scenes/    # Phaser sahneleri
 │  │     ├─ entities/  # oyun nesneleri (oyuncu, düşman, mermi...)
 │  │     ├─ systems/   # oyun mantığı (skor, hasar, dalga, input)
@@ -72,8 +77,9 @@ Kökten çalıştırılır:
 | Komut | Ne yapar |
 | ----- | -------- |
 | `pnpm install` | Tüm workspace bağımlılıklarını kurar |
-| `pnpm dev` | Oyunu geliştirme modunda başlatır (GAME-6 ile aktifleşecek) |
+| `pnpm dev` | Oyunu geliştirme modunda başlatır → http://localhost:5173 |
 | `pnpm build` | Tüm paketleri derler (script'i olanlar) |
+| `pnpm preview` | Derlenmiş oyunu yerelde sunar → http://localhost:4173 |
 | `pnpm test` | Tüm testleri çalıştırır (script'i olanlar) |
 | `pnpm typecheck` | Tip denetimi |
 | `pnpm lint` | Lint |
@@ -105,5 +111,7 @@ Sürüm zamanı `develop` → `main`.
 
 ## Durum
 
-Bu depo şu an **iskelet** (GAME-5). Vite + TypeScript + Phaser kurulumu GAME-6,
-sonrası GAME-7 ile gelecek.
+- **GAME-5** — depo, pnpm workspace, dizin yapısı ✅
+- **GAME-6** — Vite + TypeScript + Phaser 3 iskeleti, ilk çalışan sahne ✅
+  `pnpm dev` ile tarayıcıda dönen bir kare ve FPS göstergesi çıkıyor.
+  Bu sahne (`DevScene`) geçicidir; gerçek sahne mimarisi GAME-11'de gelecek.
