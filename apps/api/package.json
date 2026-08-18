@@ -1,0 +1,12 @@
+{
+  "name": "@night-shift/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Night Shift - backend servisi (yer tutucu, EPIC GAME-90)",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {},
+  "dependencies": {
+    "@night-shift/shared": "workspace:*"
+  }
+}
