@@ -1,3 +1,7 @@
 # Sadece staged dosyalara bakar; tum depoyu taramak commit'i yavaslatir ve
 # insanlar --no-verify kullanmaya baslar.
-pnpm exec lint-staged
+#
+# Ikili dogrudan cagriliyor ("pnpm exec" degil): Husky kancayi dar bir PATH ile
+# calistiriyor ve pnpm her makinede PATH'te olmayabiliyor. node_modules/.bin
+# kancanin PATH'inde her zaman var.
+lint-staged
